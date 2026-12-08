@@ -1,3 +1,4 @@
+
 import streamlit as st
 
 from frontend.ui import (
@@ -7,6 +8,8 @@ from frontend.ui import (
     show_prediction,
     show_about
 )
+
+from frontend.trend_analysis import show_trend_analysis
 
 
 # ----------------------------------
@@ -38,15 +41,11 @@ st.markdown("""
     --text: #E6F4F7;
 }
 
-/* Main application background */
-
 .stApp {
     background: #071522;
     color: #E6F4F7;
     font-family: 'Inter', sans-serif;
 }
-
-/* Main content */
 
 [data-testid="stAppViewContainer"] {
     background: #071522;
@@ -56,13 +55,9 @@ st.markdown("""
     background: #071522;
 }
 
-/* Header */
-
 [data-testid="stHeader"] {
     background: rgba(7, 21, 34, 0.95);
 }
-
-/* Sidebar */
 
 [data-testid="stSidebar"] {
     background: #0B2030;
@@ -74,8 +69,6 @@ st.markdown("""
     font-weight: 800;
 }
 
-/* Main headings */
-
 h1, h2, h3 {
     color: #22D3EE !important;
     font-weight: 700 !important;
@@ -84,8 +77,6 @@ h1, h2, h3 {
 p, label, li {
     color: #D2E5EC;
 }
-
-/* Metric cards */
 
 [data-testid="stMetric"] {
     background: #102B3B;
@@ -104,8 +95,6 @@ p, label, li {
     font-weight: 800;
 }
 
-/* Dropdowns */
-
 [data-testid="stSelectbox"] > div > div,
 [data-testid="stMultiSelect"] > div > div {
     background: #102B3B;
@@ -113,8 +102,6 @@ p, label, li {
     border-radius: 9px;
     color: #E6F4F7;
 }
-
-/* Buttons */
 
 .stButton > button {
     background: #0E7490;
@@ -133,13 +120,9 @@ p, label, li {
     box-shadow: 0 0 15px rgba(34, 211, 238, 0.35);
 }
 
-/* Sidebar navigation */
-
 [data-testid="stSidebar"] [data-testid="stRadio"] label {
     color: #C4DDE6;
 }
-
-/* Expanders */
 
 [data-testid="stExpander"] {
     background: #102B3B;
@@ -147,27 +130,19 @@ p, label, li {
     border-radius: 12px;
 }
 
-/* Data tables */
-
 [data-testid="stDataFrame"] {
     border: 1px solid #164D60;
     border-radius: 12px;
     overflow: hidden;
 }
 
-/* Alerts */
-
 [data-testid="stAlert"] {
     border-radius: 10px;
 }
 
-/* Dividers */
-
 hr {
     border-color: #164457;
 }
-
-/* Plot containers */
 
 [data-testid="stPlotlyChart"] {
     background: #102B3B;
@@ -196,6 +171,7 @@ page = st.sidebar.radio(
     "SYSTEM NAVIGATION",
     [
         "Overview",
+        "AQI Trend Analysis",
         "City Analysis",
         "Compare Cities",
         "AQI Prediction",
@@ -221,14 +197,14 @@ st.sidebar.markdown(
         font-size:13px;
         margin-bottom:10px;
     ">
-        ● Frontend Online (10Y Data)
+        ● Frontend Online (Maharashtra CAMS + Archive)
     </div>
     """,
     unsafe_allow_html=True
 )
 
 st.sidebar.caption(
-    "AQI NEXUS | VERSION 2.3"
+    "AQI NEXUS | VERSION 3.0"
 )
 
 
@@ -238,6 +214,9 @@ st.sidebar.caption(
 
 if page == "Overview":
     show_overview()
+
+elif page == "AQI Trend Analysis":
+    show_trend_analysis()
 
 elif page == "City Analysis":
     show_city_analysis()

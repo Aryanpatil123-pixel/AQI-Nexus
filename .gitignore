@@ -6,3 +6,8 @@ venv/
 .DS_Store
 .ipynb_checkpoints/
 .streamlit/secrets.toml
+
+# Generated live CAMS datasets (created by the in-app sync)
+data/maharashtra_cams_hourly.csv
+data/maharashtra_cams_forecast_hourly.csv
+data/cams_source_metadata.json

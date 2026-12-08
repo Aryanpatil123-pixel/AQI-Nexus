@@ -698,34 +698,58 @@ def show_about():
 
     section_header(
         "ABOUT AQI NEXUS",
-        "Air Quality and Pollution Trend Analysis"
+        "Maharashtra Air Quality Trend Analysis and Forecasting"
     )
 
     st.markdown("""
 ### 🌍 Project Overview
 
-AQI Nexus is an environmental data analysis
-application designed to study air quality,
-analyse pollution trends and compare different cities
-using 10 years of historical monitoring data (2016–2025).
+AQI Nexus is an environmental data analysis application for exploring
+historical air quality, comparing cities, examining pollutant patterns
+and generating transparent statistical AQI forecasts.
+
+### 🏙️ Maharashtra Focus Cities
+
+- Mumbai
+- Pune
+- Nagpur
+- Nashik
+- Chhatrapati Sambhajinagar
+- Kolhapur
 
 ### 🔬 Pollutants Monitored
 
-- PM2.5
-- PM10
+- PM2.5 and PM10
 - Nitrogen Dioxide (NO2)
 - Sulphur Dioxide (SO2)
 - Carbon Monoxide (CO)
 - Ozone (O3)
 
+### 📊 Trend and Forecast Features
+
+- Daily, monthly, yearly and seasonal AQI analysis
+- Time-of-day pollutant exploration
+- City rankings and head-to-head comparison
+- CPCB-method sub-index estimates and dominant pollutant
+- CAMS short-range outlook and 2027 statistical forecast
+- Model validation using chronological 80/20 testing
+- Matplotlib and Seaborn exploratory data analysis
+
 ### ⚙️ Technologies Used
 
-- Python
-- Streamlit
-- Pandas
-- NumPy
-- Plotly
-- Scikit-learn (Backend ML Integration)
+Python, Streamlit, Pandas, NumPy, Plotly, Matplotlib, Seaborn,
+Scikit-learn and the Open-Meteo Air Quality API.
+
+### 📚 Data and Methodology
+
+The original 2016–2025 five-city archive is retained separately.
+The Maharashtra dashboard syncs available CAMS Global data from
+August 2022 onward. CAMS values are gridded model estimates, not
+official CPCB monitoring-station observations.
+
+Sources:
+- [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api)
+- [CPCB National AQI methodology](https://app.cpcbccr.com/ccr_docs/FINAL-REPORT_AQI_.pdf)
     """)
 
     show_footer()
